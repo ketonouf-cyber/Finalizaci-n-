@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencia Exitosa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #eff6ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            color: #4b5563;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1.5rem;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .amount {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #16a34a;
+        }
+
+        .beneficiary {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .iban {
+            font-size: 1.125rem;
+            font-family: 'Courier New', monospace;
+            color: #374151;
+            word-break: break-all;
+        }
+
+        .banks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .bank-item {
+            text-align: center;
+        }
+
+        .bank-label {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+        }
+
+        .bank-logo-container {
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            height: 6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .bank-logo {
+            max-height: 5rem;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .bank-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #111827;
+            margin-top: 0.75rem;
+        }
+
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .progress-percent {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 1rem;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ade80 0%, #16a34a 100%);
+            border-radius: 9999px;
+            transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            box-shadow: 0 0 10px rgba(22, 163, 74, 0.5);
+        }
+
+        .progress-text {
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .progress-status {
+            margin-top: 0.75rem;
+            text-align: center;
+        }
+
+        .status-processing {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .status-complete {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .checkmark {
+            font-size: 1.125rem;
+        }
+
+        .message-box {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            animation: blink 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            display: none;
+        }
+
+        .message-box.show {
+            display: block;
+        }
+
+        .message-text {
+            color: #dc2626;
+            font-weight: 600;
+            font-size: 1.125rem;
+            line-height: 1.5;
+        }
+
+        @keyframes blink {
+            0%, 49% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0.4;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .footer p {
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.875rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .banks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <h1>Transferencia Exitosa</h1>
+            <p>Su transferencia ha sido procesada correctamente</p>
+        </div>
+
+        <!-- Tarjeta principal -->
+        <div class="card">
+            <!-- Información de la transferencia -->
+            <div class="info-section">
+                <!-- Monto -->
+                <div class="info-item">
+                    <div class="info-label">Monto Transferido</div>
+                    <div class="amount">€10,000.00</div>
+                </div>
+
+                <!-- Beneficiario -->
+                <div class="info-item">
+                    <div class="info-label">Beneficiario</div>
+                    <div class="beneficiary">Juan Carlos Cayalo Ferreira</div>
+                </div>
+
+                <!-- IBAN -->
+                <div class="info-item">
+                    <div class="info-label">Número de Cuenta (IBAN)</div>
+                    <div class="iban">ES4214650100961748488534</div>
+                </div>
+
+                <!-- Bancos -->
+                <div class="banks-grid">
+                    <!-- Banco Origen -->
+                    <div class="bank-item">
+                        <div class="bank-label">Banco Origen</div>
+                        <div class="bank-logo-container">
+                            <svg class="bank-logo" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Postal Bank Logo -->
+                                <rect width="200" height="120" fill="#FFD700" rx="8"/>
+                                <text x="100" y="50" font-size="24" font-weight="bold" fill="#1a1a1a" text-anchor="middle" font-family="Arial">POSTAL</text>
+                                <text x="100" y="80" font-size="20" font-weight="600" fill="#1a1a1a" text-anchor="middle" font-family="Arial">BANK</text>
+                                <circle cx="160" cy="100" r="8" fill="#1a1a1a"/>
+                                <circle cx="170" cy="90" r="6" fill="#1a1a1a"/>
+                                <circle cx="175" cy="105" r="5" fill="#1a1a1a"/>
+                            </svg>
+                        </div>
+                        <div class="bank-name">Postal Bank</div>
+                    </div>
+
+                    <!-- Banco Destino -->
+                    <div class="bank-item">
+                        <div class="bank-label">Banco Destino</div>
+                        <div class="bank-logo-container">
+                            <svg class="bank-logo" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                                <!-- ING Bank Logo -->
+                                <rect width="200" height="120" fill="white" rx="8" stroke="#003d7a" stroke-width="2"/>
+                                <text x="100" y="60" font-size="32" font-weight="bold" fill="#003d7a" text-anchor="middle" font-family="Arial">ING</text>
+                                <!-- Lion symbol -->
+                                <circle cx="160" cy="35" r="12" fill="#FF6600"/>
+                                <circle cx="155" cy="30" r="4" fill="#FF6600"/>
+                                <circle cx="165" cy="30" r="4" fill="#FF6600"/>
+                                <path d="M 158 38 Q 160 42 162 38" stroke="#FF6600" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="bank-name">ING BANK</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">Estado de la Transferencia</span>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%">
+                        <span class="progress-text" id="progressText"></span>
+                    </div>
+                </div>
+
+                <div class="progress-status">
+                    <p class="status-processing" id="statusProcessing">Procesando...</p>
+                    <p class="status-complete" id="statusComplete" style="display: none;">
+                        <span class="checkmark">✓</span>
+                        Validado
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mensaje cligotante -->
+            <div class="message-box" id="messageBox">
+                <p class="message-text">
+                    Por favor, firme el contrato final de la transacción para poder estar en posesión de su préstamo y ampliar también su cuenta
+                </p>
+            </div>
+        </div>
+
+        <!-- Pie de página -->
+        <div class="footer">
+            <p>Transferencia procesada de forma segura</p>
+            <p id="reference">Referencia: TRF-00000000</p>
+        </div>
+    </div>
+
+    <script>
+        let progress = 0;
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressText = document.getElementById('progressText');
+        const statusProcessing = document.getElementById('statusProcessing');
+        const statusComplete = document.getElementById('statusComplete');
+        const messageBox = document.getElementById('messageBox');
+        const reference = document.getElementById('reference');
+
+        // Generar referencia
+        const refNumber = new Date().getTime().toString().slice(-8);
+        reference.textContent = `Referencia: TRF-${refNumber}`;
+
+        function updateProgress() {
+            if (progress < 100) {
+                // Incremento variable para una animación más natural
+                const increment = Math.random() * 15 + 5; // Entre 5 y 20
+                progress += increment;
+                
+                if (progress > 100) progress = 100;
+
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress) + '%';
+
+                if (progress > 10) {
+                    progressText.textContent = Math.round(progress) + '%';
+                }
+
+                // Velocidad variable según el progreso
+                const delay = progress < 50 ? 200 : progress < 80 ? 300 : 400;
+                setTimeout(updateProgress, delay);
+            } else {
+                // Cuando llega a 100%
+                progressFill.style.width = '100%';
+                progressPercent.textContent = '100%';
+                progressText.textContent = '100%';
+                statusProcessing.style.display = 'none';
+                statusComplete.style.display = 'flex';
+                messageBox.classList.add('show');
+            }
+        }
+
+        // Iniciar animación
+        updateProgress();
+    </script>
+</body>
+</html>
